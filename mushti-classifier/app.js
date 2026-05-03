@@ -837,7 +837,7 @@ function renderControls() {
       const value = formatControlValue(control, control.value);
       const fingerAttr =
         control.group === "mushti-finger" ? ` data-finger="${control.key}"` : "";
-      return `<div class="control" data-group="${control.group}" data-key="${control.key}"${fingerAttr}>
+      return `<div class="control" data-group="${control.group}" data-key="${control.key}" data-format="${control.format}"${fingerAttr}>
         <label for="${control.id}">${control.label}<span>${value}</span></label>
         <input id="${control.id}" type="range" min="${control.min}" max="${control.max}" step="${control.step}" value="${control.value}">
       </div>`;
@@ -872,16 +872,17 @@ function bindControls() {
 
     const value = Number(target.value);
     const format =
-      key === "displacementThreshold" ||
-      key === "upwardThreshold" ||
-      key === "downwardThreshold" ||
-      key === "pitchUpThreshold"
+      control.getAttribute("data-format") ||
+      (key === "displacementThreshold" ||
+        key === "upwardThreshold" ||
+        key === "downwardThreshold" ||
+        key === "pitchUpThreshold"
         ? "threshold"
         : key === "bufferMs" || key === "cooldownMs" || key === "graceWindowMs"
           ? "ms"
           : key === "fingerThreshold" || key === "threshold"
             ? "ratio"
-            : "int";
+            : "int");
     label.textContent = formatControlValue({ format }, value);
 
     if (group === "mushti") {
